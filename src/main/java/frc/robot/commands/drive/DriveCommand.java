@@ -1,24 +1,44 @@
-package frc.robot.commands.drive;
+// Copyright (c) FIRST and other WPILib contributors.
+// Open Source Software; you can modify and/or share it under the terms of
+// the WPILib BSD license file in the root directory of this project.
 
-import java.util.function.DoubleSupplier;
+package frc.robot.commands.drive;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.drive.DriveSubsystem;
+import java.util.function.DoubleSupplier;
 
-//https://docs.wpilib.org/en/stable/docs/software/wpilib-tools/robotbuilder/writing-code/robotbuilder-drive-tank.html
 public class DriveCommand extends Command {
+  private final DriveSubsystem driveSubsystem;
 
-    private final DriveSubsystem driveTrain;
+  private final DoubleSupplier leftY;
+  private final DoubleSupplier leftX;
 
-    private final DoubleSupplier left;
-    private final DoubleSupplier right;
-    
-    public DriveCommand(DoubleSupplier left, DoubleSupplier right, DriveSubsystem driveTrain){
-        this.left = left;
-        this.right = right;
-        this.driveTrain = driveTrain;
+  public DriveCommand(DoubleSupplier leftY, DoubleSupplier leftX, DriveSubsystem driveSubsystem) {
+    this.leftX = leftX;
+    this.leftY = leftY;
+    this.driveSubsystem = driveSubsystem;
 
-        addRequirements(driveTrain);
-    }
-    
+    addRequirements(driveSubsystem);
+  }
+
+  // Called when the command is initially scheduled.
+  @Override
+  public void initialize() {}
+
+  // Called every time the scheduler runs while the command is scheduled.
+  @Override
+  public void execute() {
+    driveSubsystem.arcadeDrive(leftY.getAsDouble(), leftX.getAsDouble());
+  }
+
+  // Called once the command ends or is interrupted.
+  @Override
+  public void end(boolean interrupted) {}
+
+  // Returns true when the command should end.
+  @Override
+  public boolean isFinished() {
+    return false;
+  }
 }

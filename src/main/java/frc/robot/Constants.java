@@ -153,6 +153,13 @@ public final class Constants {
     public static final AngularVelocity turretCruiseVelocity = RadiansPerSecond.of(48.0);
   }
 
+  public static class DriveConstants {
+    public static final int leftLeadMotor = 1;
+    public static final int leftFollowMotor = 2;
+    public static final int rightLeadMotor = 3;
+    public static final int rightFollowMotor = 4;
+  }
+
   public static class IntakeConstants {
     public static final int intakePivotMotor = 52;
     public static final int intakeSpinMotor = 51;
@@ -179,6 +186,7 @@ public final class Constants {
     public static final double spinkD = 0.0; // made up value
     public static final double spinkV = 3.2; // made up value
 
+    // https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/units/measure/AngularVelocity.html
     public static final AngularVelocity intakeSpeed = RPM.of(-2000.0);
     public static final Angle deployedAngle = Degrees.of(0);
     public static final Angle retractedAngle = Degrees.of(130);
@@ -231,4 +239,8 @@ public final class Constants {
     public static final int PWMPort = 9;
     public static final Angle servoMaxAngle = Degrees.of(180);
   }
+
+  public static int driverControllerID;
+
+  public static int operatorControllerID;
 }

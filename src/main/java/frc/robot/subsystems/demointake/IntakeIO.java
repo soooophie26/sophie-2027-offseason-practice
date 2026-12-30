@@ -24,11 +24,12 @@ public interface IntakeIO {
     public Current intakePivotCurrent = Amps.of(0);
   }
 
-  public default void updateInputs(IntakeIOInputs inputs) {} //schematic
+  public default void updateInputs(IntakeIOInputs inputs) {} // schematic
 
-  public default void runIntake(AngularVelocity speed) {} 
+  public default void runIntake(AngularVelocity speed) {}
 
-  public default void pivotIntake(Angle angle) {} //calls it here and then intakeIO runs it in either Real or Sim
+  public default void pivotIntake(
+      Angle angle) {} // calls it here and then intakeIO runs it in either Real or Sim
 
   public default void setIntakePosition(Angle position) {}
 }

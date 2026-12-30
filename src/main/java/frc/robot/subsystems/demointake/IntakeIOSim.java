@@ -33,31 +33,32 @@ import org.littletonrobotics.junction.mechanism.LoggedMechanismRoot2d;
 
 public class IntakeIOSim implements IntakeIO {
 
-    //https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/system/plant/DCMotor.html
+  // https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/system/plant/DCMotor.html
   private final DCMotor spinDCMotor;
   private final DCMotor pivotDCMotor;
 
-  //SparkFlex motors take the CAN ID and motor type https://codedocs.revrobotics.com/java/com/revrobotics/spark/sparkflex
+  // SparkFlex motors take the CAN ID and motor type
+  // https://codedocs.revrobotics.com/java/com/revrobotics/spark/sparkflex
   private final SparkFlex spinMotor;
   private final SparkFlex pivotMotor;
 
-  //https://codedocs.revrobotics.com/java/com/revrobotics/sim/sparkflexsim
+  // https://codedocs.revrobotics.com/java/com/revrobotics/sim/sparkflexsim
   private final SparkFlexSim spinMotorSim;
   private final SparkFlexSim pivotMotorSim;
 
-  //https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/simulation/SingleJointedArmSim.html
+  // https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/simulation/SingleJointedArmSim.html
   private SingleJointedArmSim armSim;
 
-  //https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/simulation/FlywheelSim.html
+  // https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/simulation/FlywheelSim.html
   private FlywheelSim spinSim;
 
-  //https://docs.advantagekit.org/javadoc/org/littletonrobotics/junction/mechanism/LoggedMechanism2d.html
+  // https://docs.advantagekit.org/javadoc/org/littletonrobotics/junction/mechanism/LoggedMechanism2d.html
   private final LoggedMechanism2d armMechanism = new LoggedMechanism2d(3, 3);
-  //https://docs.advantagekit.org/javadoc/org/littletonrobotics/junction/mechanism/LoggedMechanismRoot2d.html
+  // https://docs.advantagekit.org/javadoc/org/littletonrobotics/junction/mechanism/LoggedMechanismRoot2d.html
   private final LoggedMechanismRoot2d armMechanismRoot =
       armMechanism.getRoot("intakeArm", 1.5, 1.5);
-//https://docs.advantagekit.org/javadoc/org/littletonrobotics/junction/mechanism/LoggedMechanismLigament2d.html
-  private final LoggedMechanismLigament2d intakeArmVisualization = //do this
+  // https://docs.advantagekit.org/javadoc/org/littletonrobotics/junction/mechanism/LoggedMechanismLigament2d.html
+  private final LoggedMechanismLigament2d intakeArmVisualization = // do this
       armMechanismRoot.append(
           new LoggedMechanismLigament2d(
               "intakeArm", Constants.IntakeConstants.armLength.in(Meters), 0));
@@ -66,7 +67,7 @@ public class IntakeIOSim implements IntakeIO {
     spinDCMotor = DCMotor.getNeoVortex(1);
     pivotDCMotor = DCMotor.getNeoVortex(1);
 
-    //same as IntakeIOReal
+    // same as IntakeIOReal
     spinMotor = new SparkFlex(Constants.IntakeConstants.intakeSpinMotor, MotorType.kBrushless);
     spinMotor.configure(
         new SparkFlexConfig()

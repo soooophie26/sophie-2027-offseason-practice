@@ -16,7 +16,7 @@ import org.littletonrobotics.junction.mechanism.LoggedMechanismRoot2d;
 
 public class Intake extends SubsystemBase {
 
-  private final IntakeIO io; //this is the IO
+  private final IntakeIO io; // this is the IO
   private final IntakeIOInputsAutoLogged inputs = new IntakeIOInputsAutoLogged();
 
   public enum IntakeState {
@@ -25,10 +25,10 @@ public class Intake extends SubsystemBase {
     Retracted
   }
 
-  public IntakeState state = IntakeState.Retracted; //state
-  public IntakeState targetState = IntakeState.Retracted; //state you wanna be at :D
-  private Angle pivotSetpoint = Constants.IntakeConstants.startAngle; //what the angle is set to
-  private AngularVelocity speedSetpoint = RPM.of(0); //what the speed is set to
+  public IntakeState state = IntakeState.Retracted; // state
+  public IntakeState targetState = IntakeState.Retracted; // state you wanna be at :D
+  private Angle pivotSetpoint = Constants.IntakeConstants.startAngle; // what the angle is set to
+  private AngularVelocity speedSetpoint = RPM.of(0); // what the speed is set to
 
   private final LoggedMechanism2d armMechanism = new LoggedMechanism2d(3, 3);
   private final LoggedMechanismRoot2d armMechanismRoot =
@@ -39,7 +39,7 @@ public class Intake extends SubsystemBase {
               "intakeArm", Constants.IntakeConstants.armLength.in(Meters), 0));
 
   public Intake(IntakeIO io) {
-    this.io = io; //calls a new instance of the io
+    this.io = io; // calls a new instance of the io
   }
 
   public void runIntake(AngularVelocity speed) {
@@ -59,7 +59,8 @@ public class Intake extends SubsystemBase {
     this.runIntake(RPM.of(0));
   }
 
-  public void pivotIntake(Angle angle) { //pivotIntake: what you're going to do, interacts with the command
+  public void pivotIntake(
+      Angle angle) { // pivotIntake: what you're going to do, interacts with the command
     io.pivotIntake(angle);
     this.state = IntakeState.Moving;
     pivotSetpoint = angle;
